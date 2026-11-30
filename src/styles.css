@@ -121,9 +121,23 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --game-sky: oklch(0.88 0.05 220);
+  --game-skin: oklch(0.9 0.04 50);
+  --game-basket: oklch(0.78 0.12 60);
+  --game-pizza: oklch(0.93 0.06 55);
+  --game-water: oklch(0.82 0.08 220);
+  --game-leaf: oklch(0.7 0.15 145);
+  --game-grass: oklch(0.72 0.16 140);
 }
 
 .dark {
+  --game-sky: oklch(0.45 0.06 220);
+  --game-skin: oklch(0.6 0.05 50);
+  --game-basket: oklch(0.55 0.1 60);
+  --game-pizza: oklch(0.5 0.06 55);
+  --game-water: oklch(0.4 0.08 220);
+  --game-leaf: oklch(0.5 0.12 145);
+  --game-grass: oklch(0.52 0.13 140);
   color-scheme: dark;
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
@@ -176,10 +190,21 @@
 @keyframes float-sym { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(12deg); } }
 @keyframes dice-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes confetti { 0% { transform: translateY(110%) scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-20%) scale(1.1) rotate(200deg); opacity: 0; } }
+@keyframes game-pop { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes game-hop { 0% { transform: var(--hop-x, translateX(0)) translateY(0); } 50% { transform: var(--hop-x, translateX(0)) translateY(-14px); } 100% { transform: var(--hop-x, translateX(0)) translateY(0); } }
+@keyframes game-roll { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(0.9); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes game-swim { 0%,100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(6px) rotate(-4deg); } }
+@keyframes game-fly { 0%,100% { transform: translateY(0) translateX(0); } 25% { transform: translateY(-10px) translateX(4px); } 75% { transform: translateY(-6px) translateX(-4px); } }
 .float-sym { animation: float-sym 7s ease-in-out infinite; }
 .dice-bob { animation: dice-bob 4s ease-in-out infinite; }
 .confetti { bottom: 0; animation: confetti 1.2s ease-out forwards; }
-@media (prefers-reduced-motion: reduce) { .float-sym, .dice-bob, .confetti { animation: none; } }
+.game-pop { animation: game-pop 0.3s ease-out; }
+.game-hop { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.game-roll { animation: game-roll 0.7s ease-in-out; }
+.game-balance-beam, .game-beam { transition: transform 0.4s ease-out; transform-origin: center; }
+.game-swim { animation: game-swim 3s ease-in-out infinite; }
+.game-fly { animation: game-fly 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-sym, .dice-bob, .confetti, .game-pop, .game-roll, .game-swim, .game-fly { animation: none; } .game-hop, .game-balance-beam, .game-beam { transition: none; } }
 @media print {
   .print-hide { display: none !important; }
   body * { visibility: hidden; }
